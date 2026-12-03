@@ -1,0 +1,40 @@
+header, footer, nav, article, section, figure, figcaption, h1, h2, h3, ul, li, body, div, p, img
+{
+   margin: 0;
+   padding: 0;
+   font-size: 100%;
+   vertical-align: baseline;
+   border: 0;
+}
+
+h1, h2, h3 {
+ font-family: Georgia, Cambria, "Times New Roman", cursive;
+}
+h1 { 
+   font-size: 250%; 
+
+} 
+
+body {
+ font-family: Helvetica, Arial, sans-serif;
+}
+
+div { 
+   margin: 2em; 
+   padding: 1em;
+   background-color: #FDFCDC;
+}
+
+h1 {
+    text-transform: uppercase; /* Tự động biến thành CHỮ IN HOA */
+    letter-spacing: 2px;       /* Giãn khoảng cách giữa các chữ cái */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); /* Đổ bóng nhẹ cho chữ */
+}
+
+p {
+    text-align: justify; /* Căn thẳng lề trái và lề phải */
+    text-indent: 2em;    /* Thụt đầu dòng 2 ký tự */
+    line-height: 1.6;    /* Giãn khoảng cách giữa các dòng cho thoáng mắt */
+}
+
+

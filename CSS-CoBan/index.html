@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Lab 04: CSS Cơ Bản - Trần Kiều Linh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-light: #e6f0fa;
+            --accent: #008080;
+            --bg-body: #f4f7f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Header / Profile Card */
+        .profile-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a6bb3 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 10px 25px rgba(15, 76, 129, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.18);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .github-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .github-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Sections */
+        .section-card {
+            background-color: var(--bg-card);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        /* Exercise Groups Grid */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .ex-group {
+            background-color: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .ex-group:hover {
+            border-color: var(--primary);
+        }
+
+        .ex-group h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .ex-group p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            min-height: 40px;
+        }
+
+        .ex-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ex-link {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .ex-link:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Knowledge List */
+        .knowledge-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .knowledge-list li {
+            background-color: #f8fafc;
+            padding: 14px 16px;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .knowledge-list strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Self-evaluation */
+        .eval-box {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 20px;
+            color: #334155;
+            text-align: justify;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 650px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+            }
+            .badge-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 4.1 Thông tin cá nhân -->
+    <header class="profile-card">
+        <img src="https://ui-avatars.com/api/?name=Tran+Kieu+Linh&background=ffffff&color=0f4c81&size=150&bold=true" alt="Avatar Trần Kiều Linh" class="avatar">
+        <div class="profile-info">
+            <h1>Trần Kiều Linh</h1>
+            <div class="badge-list">
+                <span class="badge">MSSV: 35253020071</span>
+                <span class="badge">Lớp HP: 26C3INF50902701</span>
+                <span class="badge">UEH University</span>
+            </div>
+            <p style="margin-bottom: 14px; opacity: 0.92;">Học phần: Phát triển ứng dụng Thương mại điện tử — Chương 3: CSS</p>
+            <a href="https://github.com/linht3976-code/ecommerce-ui-improvement." target="_blank" class="github-btn">
+                Xem GitHub Repository &rarr;
+            </a>
+        </div>
+    </header>
+
+    <!-- 4.2 Giới thiệu về bài thực hành -->
+    <section class="section-card">
+        <h2 class="section-title">1. Giới thiệu bài thực hành Lab 04</h2>
+        <p>
+            Bài thực hành <strong>Lab 04: Introduction to CSS</strong> được thực hiện nhằm nắm vững tư duy tách biệt cấu trúc nội dung (HTML) và lớp trình bày thẩm mỹ (CSS). Thông qua 13 bài tập từ cơ bản đến nâng cao, CSS đóng vai trò quyết định trong việc định hình giao diện trực quan, kiểm soát bố cục không gian, hệ thống kiểu chữ và tối ưu hóa trải nghiệm tương tác của người dùng trên website.
+        </p>
+    </section>
+
+    <!-- 4.3 Danh sách và liên kết đến các Exercise -->
+    <section class="section-card">
+        <h2 class="section-title">2. Danh sách bài thực hành (Exercise 4.1 – 4.13)</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Nhấn vào từng nút bên dưới để mở trực tiếp kết quả thực hành tương ứng:</p>
+        
+        <div class="exercise-grid">
+            <!-- Nhóm 1 -->
+            <div class="ex-group">
+                <h3>Exercise 4.1 – 4.3</h3>
+                <p>Inline Styles, Embedded Style Sheets & External Style Sheets.</p>
+                <div class="ex-links">
+                    <a href="Lab04/lab04-exercise01.html" target="_blank" class="ex-link">Ex 4.1</a>
+                    <a href="Lab04/lab04-exercise02.html" target="_blank" class="ex-link">Ex 4.2</a>
+                    <a href="Lab04/lab04-exercise03.html" target="_blank" class="ex-link">Ex 4.3</a>
+                </div>
+            </div>
+
+            <!-- Nhóm 2 -->
+            <div class="ex-group">
+                <h3>Exercise 4.4 – 4.7</h3>
+                <p>Element, Class, ID, Attribute, Pseudo-class & Contextual Selectors.</p>
+                <div class="ex-links">
+                    <a href="Lab04/lab04-exercise04.html" target="_blank" class="ex-link">Ex 4.4</a>
+                    <a href="Lab04/lab04-exercise05.html" target="_blank" class="ex-link">Ex 4.5</a>
+                    <a href="Lab04/lab04-exercise06.html" target="_blank" class="ex-link">Ex 4.6</a>
+                    <a href="Lab04/lab04-exercise07.html" target="_blank" class="ex-link">Ex 4.7</a>
+                </div>
+            </div>
+
+            <!-- Nhóm 3 -->
+            <div class="ex-group">
+                <h3>Exercise 4.8 – 4.10</h3>
+                <p>CSS Cascade, Specificity, Box Model & Background / CSS Sprite.</p>
+                <div class="ex-links">
+                    <a href="Lab04/lab04-exercise08.html" target="_blank" class="ex-link">Ex 4.8</a>
+                    <a href="Lab04/lab04-exercise09.html" target="_blank" class="ex-link">Ex 4.9</a>
+                    <a href="Lab04/lab04-exercise10.html" target="_blank" class="ex-link">Ex 4.10</a>
+                </div>
+            </div>
+
+            <!-- Nhóm 4 -->
+            <div class="ex-group">
+                <h3>Exercise 4.11 – 4.13</h3>
+                <p>CSS Font Sizes (px, rem), Google Fonts & Paragraphs Formatting.</p>
+                <div class="ex-links">
+                    <a href="Lab04/lab04-exercise11.html" target="_blank" class="ex-link">Ex 4.11</a>
+                    <a href="Lab04/lab04-exercise12.html" target="_blank" class="ex-link">Ex 4.12</a>
+                    <a href="Lab04/lab04-exercise13.html" target="_blank" class="ex-link">Ex 4.13</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.4 Kiến thức và kỹ năng đã học -->
+    <section class="section-card">
+        <h2 class="section-title">3. Kiến thức và kỹ năng đã tiếp thu</h2>
+        <ul class="knowledge-list">
+            <li>
+                <strong>Tổ chức mã nguồn CSS</strong>
+                Biết cách phân biệt và áp dụng linh hoạt 3 phương pháp nhúng CSS (Inline, Embedded và External), ưu tiên tách file rời để dễ bảo trì hệ thống lớn.
+            </li>
+            <li>
+                <strong>Kỹ thuật chọn phần tử chính xác</strong>
+                Làm chủ bộ chọn từ cơ bản (Tag, Class, ID) đến nâng cao (Attribute, Pseudo-class như <code>:hover</code> và Contextual Selectors theo cấu trúc cây DOM).
+            </li>
+            <li>
+                <strong>Nguyên tắc Cascade & Specificity</strong>
+                Hiểu rõ cơ chế tính điểm ưu tiên của trình duyệt khi xảy ra xung đột quy tắc định dạng giữa các bộ chọn khác nhau.
+            </li>
+            <li>
+                <strong>Làm chủ CSS Box Model</strong>
+                Kiểm soát khoảng cách bên trong (<code>padding</code>), đường viền (<code>border</code>) và lề ngoài (<code>margin</code>) giúp bố cục trang web cân đối, thoáng mắt.
+            </li>
+            <li>
+                <strong>Xử lý nền và tối ưu icon</strong>
+                Thành thạo việc chèn ảnh nền lặp lại và ứng dụng kỹ thuật CSS Sprite để cắt icon từ ảnh tổng hợp nhằm tăng tốc độ tải trang.
+            </li>
+            <li>
+                <strong>Nghệ thuật chữ (Typography)</strong>
+                Sử dụng đơn vị tương đối <code>rem</code>, tích hợp Google Fonts và căn chỉnh giãn dòng, thụt đầu dòng giúp nội dung văn bản chuyên nghiệp.
+            </li>
+        </ul>
+    </section>
+
+    <!-- 4.5 Tự đánh giá sau khi hoàn thành (100 - 150 từ) -->
+    <section class="section-card">
+        <h2 class="section-title">4. Tự đánh giá và liên hệ thực tế Thương mại điện tử</h2>
+        <div class="eval-box">
+            Qua quá trình hoàn thành Lab 04, tôi đã nắm vững tư duy tách biệt cấu trúc HTML với giao diện CSS, đặc biệt là cách vận dụng Box Model và các bộ chọn linh hoạt. Trong đó, Exercise 4.8 về Cascade và Specificity khiến tôi gặp nhiều thử thách nhất vì phải tính toán thứ tự ưu tiên khi các quy tắc chồng chéo nhau, nhưng lại giúp tôi biết cách kiểm tra và gỡ lỗi giao diện hiệu quả trên trình duyệt. Những kỹ thuật này có tính ứng dụng rất cao khi xây dựng website Thương mại điện tử: tôi có thể dùng Box Model để thiết kế thẻ sản phẩm (product card) cân đối, dùng pseudo-class <code>:hover</code> tạo hiệu ứng nổi bật cho nút "Thêm vào giỏ hàng", và đồng bộ font chữ, bảng màu nhất quán trên toàn trang. Thời gian tới, tôi cần rèn luyện thêm kỹ năng bố cục hiện đại với Flexbox và Grid để tối ưu hiển thị đa thiết bị.
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Trần Kiều Linh (35253020071) — Bài thực hành CSS Cơ Bản | UEH University
+    </footer>
+</div>
+
+</body>
+</html>

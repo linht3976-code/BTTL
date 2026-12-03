@@ -1,0 +1,40 @@
+header, footer {
+  color: white;
+  background-color: #213643;
+}
+nav {
+  background-color: #728B96;
+}
+
+h1, h2, h3 {
+ font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+body {
+ font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+#reviews {
+   border-bottom: solid 3pt #213643;
+   color: #ed8030;
+}
+.first {
+   color: #728B96;
+   font-style: italic;
+}
+/* Xóa dấu chấm tròn mặc định của danh sách menu */
+nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Ép các mục menu xếp nằm ngang cạnh nhau */
+nav ul li {
+    display: inline;
+    margin-right: 15px;
+}
+
+/* Đổi màu nền khi người dùng rà chuột vào đường link */
+a:hover {
+    background-color: #ffffcc;
+    color: #d9534f;
+}

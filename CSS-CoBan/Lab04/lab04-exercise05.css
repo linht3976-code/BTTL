@@ -1,0 +1,16 @@
+
+h1, h2, h3 {
+ font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+body {
+ font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Bắt tất cả các thẻ có chứa thuộc tính title */
+[title] {
+    cursor: help; /* Đổi con trỏ chuột thành dấu chấm hỏi */
+    text-decoration: none;
+    border-bottom: 1px dashed #666666; /* Tạo gạch chân nét đứt */
+}
+
+

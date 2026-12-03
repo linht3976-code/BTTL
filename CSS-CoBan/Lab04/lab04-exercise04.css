@@ -1,0 +1,32 @@
+header, footer {
+  color: white;
+  background-color: #213643;
+}
+nav {
+  background-color: #728B96;
+}
+article {
+  border: solid 1pt #ED8030;
+}
+h1, h2, h3 {
+ font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+body {
+ font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+/* 1. Element selector: chỉnh cỡ chữ cho tất cả đoạn văn */
+p {
+    font-size: 14px;
+}
+
+/* 2. ID selector: trang trí riêng cho khu vực đánh giá có id="reviews" */
+#reviews {
+    border-bottom: 2px solid #213643;
+    padding-bottom: 10px;
+}
+
+/* 3. Class selector: bạn có thể thêm class="highlight" vào 1 thẻ <p> bất kỳ bên HTML để thử */
+.highlight {
+    background-color: #fff3cd;
+    color: #856404;
+}
